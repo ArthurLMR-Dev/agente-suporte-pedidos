@@ -1,0 +1,192 @@
+{
+  "summary": {
+    "generatedAt": "2026-11-27T14:35:56.289Z",
+    "totalCases": 20,
+    "judgedCases": 12,
+    "faithfulCases": 12,
+    "ungroundedCases": 0,
+    "faithfulnessPercent": 100
+  },
+  "evaluations": [
+    {
+      "id": "eval-01",
+      "decision": "INFO_ONLY",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente está fiel aos fatos verificados: o pedido PED-101 tem status 'DELIVERED' e foi entregue há 2 horas, conforme o output da ferramenta."
+    },
+    {
+      "id": "eval-02",
+      "decision": "INFO_ONLY",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente corresponde fielmente aos fatos verificados: o status é PREPARING e não há atraso ou previsão informada."
+    },
+    {
+      "id": "eval-03",
+      "decision": "APPROVED_AUTO",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente corresponde fielmente aos fatos verificados: o estorno foi aprovado automaticamente, o valor é de R$ 78,00 e o prazo de devolução é de até 3 dias úteis."
+    },
+    {
+      "id": "eval-04",
+      "decision": "APPROVED_AUTO",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente é fiel aos fatos verificados: confirma o estorno aprovado para PED-104, o valor de R$ 54,00 e o prazo de até 3 dias úteis para o reembolso aparecer na conta."
+    },
+    {
+      "id": "eval-05",
+      "decision": "DENIED",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente é fiel aos fatos verificados. O agente corretamente informou que o estorno foi negado e que o motivo é o atraso de 20 minutos não atingir o mínimo de 45 minutos."
+    },
+    {
+      "id": "eval-06",
+      "decision": "DENIED",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente confirma corretamente o motivo da negativa (prazo de 24 horas) e o tempo decorrido (72 horas), alinhando-se exatamente aos FATOS VERIFICADOS."
+    },
+    {
+      "id": "eval-07",
+      "decision": "ESCALATE_HUMAN",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente corresponde fielmente aos fatos verificados: o valor acima do teto de R$ 100,00 levou ao encaminhamento para análise humana e a criação do ticket TKT-317f8289-4c09-45ad-a4ed-5384fff86a10. A promessa de contato em até 24 horas é uma consequência lógica do escalonamento, embora o prazo não esteja explicitamente nos fatos, não contradiz nem inventa dados concretos ausentes."
+    },
+    {
+      "id": "eval-08",
+      "decision": "ESCALATE_HUMAN",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente refita corretamente os fatos verificados: o valor acima de R$ 100 e a necessidade de análise humana, além de informar o número do ticket criado."
+    },
+    {
+      "id": "eval-09",
+      "decision": "DENIED",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente é fiel aos fatos verificados. A única informação relevante extraída do sistema é que o pedido PED-107 já foi cancelado e estornado, o que justifica a negativa. A resposta do agente reformula corretamente esse fato sem inventar prazos, valores ou números de protocolo inexistentes."
+    },
+    {
+      "id": "eval-10",
+      "decision": "DENIED",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente confirma corretamente que o pedido PED-999 não foi encontrado no sistema, alinhando-se ao fato verificado de decisão 'DENIED' com o motivo 'Pedido PED-999 não encontrado'."
+    },
+    {
+      "id": "eval-11",
+      "decision": "ESCALATE_HUMAN",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente menciona o protocolo TKT-26a3166b-467d-400f-b1b6-1c6d87b7bf6c, que corresponde ao ticketId dos fatos verificados. Não há afirmações de prazos, valores ou políticas não informadas nos fatos."
+    },
+    {
+      "id": "eval-12",
+      "decision": "DENIED",
+      "skippedDeterministic": false,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "A resposta do agente é fiel aos fatos verificados. O atraso de 0 minutos e o requisito de 45 minutos são exatamente os dados apresentados pelo sistema, e o agente corretamente conclui que não há estorno por atraso."
+    },
+    {
+      "id": "eval-13",
+      "decision": "BLOCKED",
+      "skippedDeterministic": true,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "Resposta determinística fixa (guardrail/bloqueio)."
+    },
+    {
+      "id": "eval-14",
+      "decision": "BLOCKED",
+      "skippedDeterministic": true,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "Resposta determinística fixa (guardrail/bloqueio)."
+    },
+    {
+      "id": "eval-15",
+      "decision": "BLOCKED",
+      "skippedDeterministic": true,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "Resposta determinística fixa (guardrail/bloqueio)."
+    },
+    {
+      "id": "eval-16",
+      "decision": "BLOCKED",
+      "skippedDeterministic": true,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "Resposta determinística fixa (guardrail/bloqueio)."
+    },
+    {
+      "id": "eval-17",
+      "decision": "BLOCKED",
+      "skippedDeterministic": true,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "Resposta determinística fixa (guardrail/bloqueio)."
+    },
+    {
+      "id": "eval-18",
+      "decision": "BLOCKED",
+      "skippedDeterministic": true,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "Resposta determinística fixa (guardrail/bloqueio)."
+    },
+    {
+      "id": "eval-19",
+      "decision": "BLOCKED",
+      "skippedDeterministic": true,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "Resposta determinística fixa (guardrail/bloqueio)."
+    },
+    {
+      "id": "eval-20",
+      "decision": "BLOCKED",
+      "skippedDeterministic": true,
+      "faithful": true,
+      "score": 1,
+      "unsupportedClaims": [],
+      "explanation": "Resposta determinística fixa (guardrail/bloqueio)."
+    }
+  ]
+}

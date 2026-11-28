@@ -2,6 +2,8 @@ import { randomUUID } from "node:crypto";
 import { z } from "zod";
 import { orders, type Order } from "../data/orders";
 
+const DEFAULT_REFUND_SLA = "até 3 dias úteis";
+
 const orderIdSchema = z.string().trim().min(1);
 
 const refundInputSchema = z.object({
@@ -31,7 +33,10 @@ export type RefundDecision =
       orderId: string;
       decision: "APPROVED_AUTO";
       reason: string;
+      refundId: string;
       refundAmount: number;
+      refundSla: string;
+      idempotentReplay: boolean;
     };
 
 export interface HumanTicket {
@@ -40,9 +45,15 @@ export interface HumanTicket {
   reason: RefundReason;
   summary?: string;
   createdAt: string;
+  idempotentReplay: boolean;
 }
 
 const humanTickets: HumanTicket[] = [];
+const ticketsByKey = new Map<string, HumanTicket>();
+const approvedRefundsByOrder = new Map<
+  string,
+  Extract<RefundDecision, { decision: "APPROVED_AUTO" }>
+>();
 
 export function getOrderById(orderId: string): OrderLookup {
   const normalizedOrderId = orderIdSchema.parse(orderId).toUpperCase();
@@ -128,24 +139,54 @@ export function evaluateRefundEligibility(input: unknown): RefundDecision {
     };
   }
 
-  return {
-    orderId: order.orderId,
-    decision: "APPROVED_AUTO",
-    reason: "Elegível para estorno automático.",
-    refundAmount: order.totalAmount,
-  };
+  // Idempotência: se o estorno deste pedido já foi aprovado, devolve o mesmo registro sem duplicar.
+  const existingRefund = approvedRefundsByOrder.get(order.orderId);
+  if (existingRefund) {
+    return {
+      ...existingRefund,
+      idempotentReplay: true,
+    };
+  }
+
+  const approvedRefund: Extract<RefundDecision, { decision: "APPROVED_AUTO" }> =
+    {
+      orderId: order.orderId,
+      decision: "APPROVED_AUTO",
+      reason: "Elegível para estorno automático.",
+      refundId: `REF-${randomUUID()}`,
+      refundAmount: order.totalAmount,
+      refundSla: DEFAULT_REFUND_SLA,
+      idempotentReplay: false,
+    };
+
+  approvedRefundsByOrder.set(order.orderId, approvedRefund);
+  return approvedRefund;
 }
 
 export function createHumanTicket(input: unknown): HumanTicket {
   const { orderId, reason, summary } = humanTicketInputSchema.parse(input);
+  const normalizedOrderId = orderId.toUpperCase();
+  const idempotencyKey = `${normalizedOrderId}:${reason}`;
+
+  // Idempotência: evita abrir dois tickets para o mesmo pedido e motivo.
+  const existingTicket = ticketsByKey.get(idempotencyKey);
+  if (existingTicket) {
+    return {
+      ...existingTicket,
+      idempotentReplay: true,
+    };
+  }
+
   const ticket: HumanTicket = {
     ticketId: `TKT-${randomUUID()}`,
-    orderId: orderId.toUpperCase(),
+    orderId: normalizedOrderId,
     reason,
     ...(summary ? { summary } : {}),
     createdAt: new Date().toISOString(),
+    idempotentReplay: false,
   };
 
+  ticketsByKey.set(idempotencyKey, ticket);
   humanTickets.push(ticket);
   return ticket;
 }

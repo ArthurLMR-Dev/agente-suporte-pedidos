@@ -1,12 +1,13 @@
+import { observeOpenAI } from "@langfuse/openai";
 import OpenAI from "openai";
 
 export const MODEL_NAME = process.env.OPENROUTER_MODEL;
 
-export const client = new OpenAI({
+export const client = observeOpenAI(new OpenAI({
   baseURL: "https://openrouter.ai/api/v1",
   apiKey: process.env.OPENROUTER_API_KEY ?? "missing-openrouter-api-key",
   maxRetries: 0,
-});
+}));
 
 function isRateLimitError(error: unknown): boolean {
   return (
